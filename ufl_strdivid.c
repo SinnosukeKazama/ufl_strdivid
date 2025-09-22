@@ -175,7 +175,7 @@ char	**ufl_strdivid(char *src, char end)
 	}
 	return (dest);
 }
-
+/*for test.
 int main(void)
 {
 	char	*s = "xxxIxAMxMAN.";
@@ -192,4 +192,4 @@ int main(void)
 		++i;
 	}
 	return (0);
-}
+}*/
