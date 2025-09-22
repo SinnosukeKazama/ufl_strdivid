@@ -1,0 +1,60 @@
+char **ufl_strdivid(char *src, char end);
+
+src...sorce,ufl...usefull
+<説明>
+文字列(src)をある文字(end)を末尾に区切る。
+その後にヌル文字。
+ある文字(end)以降は二次元配列の次の文字列へ格納される。
+
+<返り値>
+dest(ある文字(end)で区切られたsrc)
+null:srcがヌル、または、destのメモリ確保に失敗のとき。
+
+<例>
+src = "abc\ndfg";
+dest = ufl_strdivid(src,  '\n');//dest = { "abc\n", "dfg" };
+
+src = "xxxABCxDFG"
+dest = ufl_strdivid(src, 'x');//dest = {"ABCx","DFG"};
+<設計>
+VERTION1:
+1)srcの文字数(len)を数える。
+2)srcに含まれている区切る文字(end)の数(nend)を数える。
+3)destのメモリ確保数を求める。
+	3.1)行数(nend + 1).
+	3.2)列数(区切る文字(end)と区切る文字(end)間が最も大きい数(max_e_e))
+4)destメモリ確保。＊最初にヌル埋めのためcalloc関数を使う。
+5)srcからdestへコピー、endまで。
+6)destの次の行へ。
+7)5)。
+8)src[i]がヌルであるならdestを返す。
+
+VERTION2:
+1)srcの最初からendまでの長さ(len_toend)を求める。＊end含。
+2)destのメモリ確保。行数(1),列数(len_toend + 1)。＊+null。＊最初にヌル埋めのためcalloc関数を使う。
+3)srcからdestへコピー、len_toendだけ。
+4)src[i]がヌルでないなら、メモリ確保。
+	4.1)src[len_e　+ 1]からendまでの長さ(len_e2)を求める。
+		4.2)len_e2　が　len_e　より大きいなら代入　len_e = len_e2。
+		4.3)destの内容をtmpにとっておく。
+		4.4)新たにdestメモリ確保。行数(2),列数(len_e+1)。
+  src[i]がヌルであるなら、destを返す。
+5)tmpからdestへコピー。
+6)4)。
+
+<関数の階層>
+
+ufl_strdivid();
+	ufl_strlen_to();
+	ufl_char_calloc_2d();
+		ufl_char_calloc();
+			malloc();//<stdlib.h>
+	ufl_strcpy_2d();
+		ufl_strcpy();
+	ufl_free_2d();
+		free();//<stdlib.h>
+
+*関数ｆの中で関数ｇがよびだされる。
+f();
+	g();
+
