@@ -1,6 +1,6 @@
 char **fs_strdivid(char *src, char end);
 
-src...sorce,fs...usefull
+src...sorce,fs...full scratch
 <説明>
 文字列(src)をある文字(end)を末尾に区切る。
 その後にヌル文字。
