@@ -1,6 +1,6 @@
-char **ufl_strdivid(char *src, char end);
+char **fs_strdivid(char *src, char end);
 
-src...sorce,ufl...usefull
+src...sorce,fs...usefull
 <説明>
 文字列(src)をある文字(end)を末尾に区切る。
 その後にヌル文字。
@@ -12,10 +12,10 @@ null:srcがヌル、または、destのメモリ確保に失敗のとき。
 
 <例>
 src = "abc\ndfg";
-dest = ufl_strdivid(src,  '\n');//dest = { "abc\n", "dfg" };
+dest = fs_strdivid(src,  '\n');//dest = { "abc\n", "dfg" };
 
 src = "xxxABCxDFG"
-dest = ufl_strdivid(src, 'x');//dest = {"ABCx","DFG"};
+dest = fs_strdivid(src, 'x');//dest = {"ABCx","DFG"};
 <設計>
 VERTION1:
 1)srcの文字数(len)を数える。
@@ -52,14 +52,14 @@ VERTION1との違い:
 
 <関数の階層(VERTION2)>
 
-ufl_strdivid();
-	ufl_strlen_to();
-	ufl_char_calloc_2d();
-		ufl_char_calloc();
+fs_strdivid();
+	fs_strlen_to();
+	fs_char_calloc_2d();
+		fs_char_calloc();
 			malloc();//<stdlib.h>
-	ufl_strcpy_2d();
-		ufl_strcpy();
-	ufl_free_2d();
+	fs_strcpy_2d();
+		fs_strcpy();
+	fs_free_2d();
 		free();//<stdlib.h>
 
 *関数ｆの中で関数ｇがよびだされる。
